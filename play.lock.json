@@ -1,25 +1,107 @@
 {
+  "lockFormat": 2,
   "minecraft": "26.4.1",
+  "minecraftManifestSha1": "2e78ccd27d8b41f8450ba452a9d47689ee544578",
   "fabricLoader": "0.20.1",
+  "settingsRevision": 1,
+  "settings": {
+    "heapMinMiB": 1024,
+    "heapMaxMiB": 4096,
+    "gc": "g1",
+    "windowWidth": 1920,
+    "windowHeight": 1080,
+    "options": {
+      "renderDistance": 16,
+      "simulationDistance": 8,
+      "maxFps": 120,
+      "enableVsync": false,
+      "entityDistanceScaling": 1,
+      "fullscreen": false
+    }
+  },
   "mods": {
     "fabric-api": {
       "id": "tqkeSlzt",
-      "version": "0.169.5+26.4.1"
+      "projectId": "P7dR8mSH",
+      "version": "0.169.5+26.4.1",
+      "filename": "fabric-api-0.169.5+26.4.1.jar",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/tqkeSlzt/fabric-api-0.169.5%2B26.4.1.jar",
+      "size": 1840049,
+      "sha1": "593ef52db83c79b428c8a14de4cfa5af4eb0f8d8",
+      "sha512": "18d5126a2fa03c64a53cb04f37f30e860a5aab08f90ab6bcae4ed15f3cf93458053cf95f7ea2ee9ea1e43395eff07c14c5b26e45fd353ae151a8e8d608ad5527",
+      "requires": []
     },
     "sodium": {
       "id": "Q5eO2uNw",
-      "version": "mc26.4-0.9.4-fabric"
+      "projectId": "AANobbMI",
+      "version": "mc26.4-0.9.4-fabric",
+      "filename": "sodium-fabric-0.9.4+mc26.4.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/Q5eO2uNw/sodium-fabric-0.9.4%2Bmc26.4.jar",
+      "size": 2228088,
+      "sha1": "db5d21e783f2cf8d8beaaca2e4e41acf39368463",
+      "sha512": "e4dea8840af5397584f0b665b6acc551ce0170e41f47428b11f18755269203c7ab3133d89e171ea28af14dfdad279e328252246e7d1d137315e258df6cb3f391",
+      "requires": [
+        "fabric-api"
+      ]
     },
     "lithium": {
       "id": "8yeb3Imo",
-      "version": "mc26.4-0.27.1-fabric"
+      "projectId": "gvQqBUqZ",
+      "version": "mc26.4-0.27.1-fabric",
+      "filename": "lithium-fabric-0.27.1+mc26.4.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/8yeb3Imo/lithium-fabric-0.27.1%2Bmc26.4.jar",
+      "size": 926695,
+      "sha1": "990e22075068ae96cbf3c2f4400fd8e1fc893f64",
+      "sha512": "fa48f8b2626f7186eb8764dd29e946f489e0b158696e69e1626a204b0036d1d95964f50f774ab18097ed4b71ffeafd6b9d1b1fb8ca10eaa1eec10d1ca2b2599a",
+      "requires": []
     },
     "ferrite-core": {
       "id": "d5ddUdiB",
-      "version": "9.0.0-fabric"
+      "projectId": "uXXizFIs",
+      "version": "9.0.0-fabric",
+      "filename": "ferritecore-9.0.0-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
+      "size": 72677,
+      "sha1": "eac76ff0f3753422c61b2c44487d0d195d88d4bc",
+      "sha512": "d81fa97e11784c19d42f89c2f433831d007603dd7193cee45fa177e4a6a9c52b384b198586e04a0f7f63cd996fed713322578bde9a8db57e1188854ae5cbe584",
+      "requires": []
     },
     "pure-metal": {
-      "version": "1.3.2"
+      "id": "CIg5cKgN",
+      "projectId": "5d8UrL6D",
+      "version": "1.3.2",
+      "filename": "pure-metal-1.3.2.jar",
+      "url": "https://cdn.modrinth.com/data/5d8UrL6D/versions/CIg5cKgN/pure-metal-1.3.2.jar",
+      "size": 3067614,
+      "sha1": "5eaeace4d9a826fe76906f329193ddba13f12f75",
+      "sha512": "1a305aeb4181e726384be5427fbf0ac3418c04ba3073c09721d624c51371fa916ebcf6e4af0047c89c3b8d9d27daec59799e98fae9ab51ef27eae30375c01d73",
+      "requires": []
+    }
+  },
+  "optionalMods": {
+    "immediatelyfast": {
+      "id": "VMPIPJjH",
+      "projectId": "5ZwdcRci",
+      "version": "1.18.0+26.4-fabric",
+      "filename": "ImmediatelyFast-Fabric-1.18.0+26.4.jar",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/VMPIPJjH/ImmediatelyFast-Fabric-1.18.0%2B26.4.jar",
+      "size": 105392,
+      "sha1": "36d1c9a9efe160e0df613127f373d9b47af2b72d",
+      "sha512": "b17df2327e6053c9568cbee7bcd0f283b93f9520ebc70b5cfcd1499261ef8253d6216d932b1a288b561b2809c35804688df7f6948dae16f55a733d0b8be9895f",
+      "requires": []
+    },
+    "entityculling": {
+      "id": "kPeEL9g4",
+      "projectId": "NNAgCjsB",
+      "version": "1.12.3",
+      "filename": "entityculling-fabric-1.12.3-mc26.4.jar",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/kPeEL9g4/entityculling-fabric-1.12.3-mc26.4.jar",
+      "size": 1525850,
+      "sha1": "e4125a71ac38e06a85d3bef9e2dc0f18558dbebb",
+      "sha512": "5daf2bded02d9c6648bea87febe9d2d5a870b66c36057543126bfb16efe10201ade14fd86a0627c4216f080c2f1cee405217205595d0cba51ef593e5de39d44f",
+      "requires": [
+        "fabric-api"
+      ]
     }
   },
   "profiles": {
