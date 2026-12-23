@@ -11,7 +11,7 @@ const suites = new Map([
   ["runner", join(root, ".work", "build", "packages", "arena-runner", "tests")],
   ["owned-files", join(root, ".work", "build", "packages", "arena-runner", "tests")],
   ["runtime", join(root, ".work", "build", "packages", "arena-runner", "tests")],
-  ["tooling", join(root, "tests", "tooling", "typescript-build.test.mjs")]
+  ["tooling", join(root, "tests", "tooling")]
 ]);
 const integrationCases = new Map([
   ["stack", "stack.js"],
@@ -93,10 +93,10 @@ if (suite === "integration") {
   targets = compiledTestFiles(target, /^owned-files-native\.test\.js$/, "owned-files test output is unavailable; build the owned-files target first");
 } else if (suite === "runtime") {
   targets = compiledTestFiles(target, /^runtime-.*\.test\.js$/, "runtime test output is unavailable; build the runtime target first");
-} else if (target && suite !== "tooling") {
-  targets = compiledTestFiles(target, /\.test\.js$/, `no compiled ${suite} tests are available; build the ${suite} target first`);
+} else if (suite === "tooling") {
+  targets = compiledTestFiles(target, /\.test\.mjs$/, "tooling tests are unavailable");
 } else if (target) {
-  targets = [target];
+  targets = compiledTestFiles(target, /\.test\.js$/, `no compiled ${suite} tests are available; build the ${suite} target first`);
 }
 if (!targets) fail("unknown package suite");
 
