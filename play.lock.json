@@ -1,5 +1,5 @@
 {
-  "lockFormat": 2,
+  "lockFormat": 3,
   "minecraft": "26.4.1",
   "minecraftManifestSha1": "2e78ccd27d8b41f8450ba452a9d47689ee544578",
   "fabricLoader": "0.20.1",
@@ -76,32 +76,6 @@
       "sha1": "5eaeace4d9a826fe76906f329193ddba13f12f75",
       "sha512": "1a305aeb4181e726384be5427fbf0ac3418c04ba3073c09721d624c51371fa916ebcf6e4af0047c89c3b8d9d27daec59799e98fae9ab51ef27eae30375c01d73",
       "requires": []
-    }
-  },
-  "optionalMods": {
-    "immediatelyfast": {
-      "id": "VMPIPJjH",
-      "projectId": "5ZwdcRci",
-      "version": "1.18.0+26.4-fabric",
-      "filename": "ImmediatelyFast-Fabric-1.18.0+26.4.jar",
-      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/VMPIPJjH/ImmediatelyFast-Fabric-1.18.0%2B26.4.jar",
-      "size": 105392,
-      "sha1": "36d1c9a9efe160e0df613127f373d9b47af2b72d",
-      "sha512": "b17df2327e6053c9568cbee7bcd0f283b93f9520ebc70b5cfcd1499261ef8253d6216d932b1a288b561b2809c35804688df7f6948dae16f55a733d0b8be9895f",
-      "requires": []
-    },
-    "entityculling": {
-      "id": "kPeEL9g4",
-      "projectId": "NNAgCjsB",
-      "version": "1.12.3",
-      "filename": "entityculling-fabric-1.12.3-mc26.4.jar",
-      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/kPeEL9g4/entityculling-fabric-1.12.3-mc26.4.jar",
-      "size": 1525850,
-      "sha1": "e4125a71ac38e06a85d3bef9e2dc0f18558dbebb",
-      "sha512": "5daf2bded02d9c6648bea87febe9d2d5a870b66c36057543126bfb16efe10201ade14fd86a0627c4216f080c2f1cee405217205595d0cba51ef593e5de39d44f",
-      "requires": [
-        "fabric-api"
-      ]
     }
   },
   "profiles": {

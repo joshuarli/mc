@@ -11,7 +11,7 @@ export const sha1Hex = (bytes) => createHash('sha1').update(bytes).digest('hex')
 export const sha512Hex = (bytes) => createHash('sha512').update(bytes).digest('hex');
 
 const LOCK_KEYS = ['lockFormat', 'minecraft', 'minecraftManifestSha1', 'fabricLoader',
-  'settingsRevision', 'settings', 'mods', 'optionalMods', 'profiles'];
+  'settingsRevision', 'settings', 'mods', 'profiles'];
 const SETTING_KEYS = ['heapMinMiB', 'heapMaxMiB', 'gc', 'windowWidth', 'windowHeight', 'options'];
 const OPTION_KEYS = ['renderDistance', 'simulationDistance', 'maxFps', 'enableVsync',
   'entityDistanceScaling', 'fullscreen'];
@@ -48,7 +48,7 @@ function validateEntry(entry, slug) {
 
 export function validateLock(lock) {
   exactKeys(lock, LOCK_KEYS, 'play.lock.json');
-  if (lock.lockFormat !== 2) fail('Unsupported play lock format: ' + lock.lockFormat);
+  if (lock.lockFormat !== 3) fail('Unsupported play lock format: ' + lock.lockFormat);
   if (!/^\d+\.\d+\.\d+$/.test(lock.minecraft)) fail('Malformed Minecraft version in lock');
   if (!/^[a-f0-9]{40}$/.test(lock.minecraftManifestSha1)) fail('Malformed Minecraft manifest hash in lock');
   if (!/^\d+\.\d+\.\d+$/.test(lock.fabricLoader)) fail('Malformed Fabric Loader version in lock');
@@ -73,14 +73,12 @@ export function validateLock(lock) {
       typeof o.entityDistanceScaling !== 'number' ||
       o.entityDistanceScaling < 0.5 || o.entityDistanceScaling > 5)
     fail('Malformed option values in lock');
-  for (const group of ['mods', 'optionalMods']) {
-    if (lock[group] === null || typeof lock[group] !== 'object' || Array.isArray(lock[group]))
-      fail('Lock group must be an object: ' + group);
-    for (const [slug, entry] of Object.entries(lock[group])) validateEntry(entry, slug);
-  }
-  const known = new Set([...Object.keys(lock.mods), ...Object.keys(lock.optionalMods)]);
+  if (lock.mods === null || typeof lock.mods !== 'object' || Array.isArray(lock.mods))
+    fail('Lock mods must be an object');
+  for (const [slug, entry] of Object.entries(lock.mods)) validateEntry(entry, slug);
+  const known = new Set(Object.keys(lock.mods));
   const filenames = new Set();
-  for (const [slug, entry] of Object.entries({ ...lock.mods, ...lock.optionalMods })) {
+  for (const [slug, entry] of Object.entries(lock.mods)) {
     if (filenames.has(entry.filename)) fail('Duplicate artifact filename in lock: ' + entry.filename);
     filenames.add(entry.filename);
     for (const req of entry.requires)
@@ -98,15 +96,11 @@ export function validateLock(lock) {
   return lock;
 }
 
-export function artifactsForProfile(lock, profile, extraSlugs = []) {
+export function artifactsForProfile(lock, profile) {
   if (!Object.hasOwn(lock.profiles, profile)) fail('Unknown play profile: ' + profile);
   const slugs = [...lock.profiles[profile]];
-  for (const slug of extraSlugs) {
-    if (!Object.hasOwn(lock.optionalMods, slug)) fail('Unknown optional mod: ' + slug);
-    if (!slugs.includes(slug)) slugs.push(slug);
-  }
   const selected = new Set(slugs);
-  const artifacts = slugs.map(slug => ({ slug, ...(lock.mods[slug] ?? lock.optionalMods[slug]) }));
+  const artifacts = slugs.map(slug => ({ slug, ...lock.mods[slug] }));
   for (const a of artifacts)
     for (const req of a.requires)
       if (!selected.has(req)) fail('Unpinned required dependency ' + req + ' for ' + a.slug);
@@ -283,8 +277,7 @@ async function main() {
   const [profile = 'metal', mode = 'launch'] = process.argv.slice(2);
   if (!Object.hasOwn(lock.profiles, profile) || !['launch', 'setup'].includes(mode))
     fail('Usage: node scripts/play.mjs [' + Object.keys(lock.profiles).join('|') + '] [launch|setup]');
-  const extraSlugs = (process.env.PLAY_EXTRA_MODS ?? '').split(',').map(x => x.trim()).filter(Boolean);
-  const artifacts = artifactsForProfile(lock, profile, extraSlugs);
+  const artifacts = artifactsForProfile(lock, profile);
   const offlineName = process.env.PLAY_OFFLINE || null;
   if (offlineName && !/^[A-Za-z0-9_]{3,16}$/.test(offlineName))
     fail('PLAY_OFFLINE must be a 3-16 character player name');

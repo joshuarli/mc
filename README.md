@@ -39,6 +39,10 @@ make server ACCEPT_MINECRAFT_EULA=1
 
 This starts six bots and three automated spectators, reserves a fourth spectator slot, and waits for your client. Connect to `127.0.0.1:25565` with the Minecraft version in `versions.lock.toml`. The server stops when the match ends or you press Ctrl-C.
 
+## Play on macOS
+
+To run a separate optimized native client on macOS arm64, see [native macOS play](docs/macos-play.md). First run `make play-setup`, add your licensed account in the isolated Prism Launcher, then use `make play`.
+
 ## Help and license
 
 Run `./arena help` for launcher commands and `./arena doctor` for available runner capabilities. This repository does not declare a license.

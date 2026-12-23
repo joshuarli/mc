@@ -24,7 +24,7 @@ function fixtureLock() {
   const api = Buffer.from("fake fabric api jar bytes");
   const sodium = Buffer.from("fake sodium jar bytes");
   const lock = {
-    lockFormat: 2,
+    lockFormat: 3,
     minecraft: "26.4.1",
     minecraftManifestSha1: "2e78ccd27d8b41f8450ba452a9d47689ee544578",
     fabricLoader: "0.20.1",
@@ -39,7 +39,6 @@ function fixtureLock() {
       "fabric-api": fixtureEntry("fabric-api", api),
       "sodium": fixtureEntry("sodium", sodium, ["fabric-api"])
     },
-    optionalMods: {},
     profiles: { metal: ["fabric-api", "sodium"], vanilla: [] }
   };
   lock.mods.sodium.id = "AbC124";
@@ -72,7 +71,7 @@ test("lock validation rejects tampered urls, hashes, fields and settings", () =>
     lock => { lock.settings.options.renderDistance = 99; },
     lock => { lock.settings.options.unexpected = 1; },
     lock => { lock.profiles.metal = ["entityculling"]; },
-    lock => { lock.lockFormat = 1; }
+    lock => { lock.lockFormat = 2; }
   ];
   for (const mutate of mutations) {
     const lock = fixtureLock();
@@ -81,11 +80,11 @@ test("lock validation rejects tampered urls, hashes, fields and settings", () =>
   }
 });
 
-test("duplicate artifact filenames across mods and optional mods are rejected", () => {
+test("duplicate artifact filenames across mods are rejected", () => {
   const lock = fixtureLock();
-  const dup = fixtureEntry("sodium", Buffer.from("other bytes"));
+  const dup = fixtureEntry("sodium-copy", Buffer.from("other bytes"));
   dup.filename = lock.mods.sodium.filename;
-  lock.optionalMods["sodium-copy"] = dup;
+  lock.mods["sodium-copy"] = dup;
   assert.throws(() => validateLock(lock), /Duplicate artifact filename/);
 });
 
@@ -94,12 +93,9 @@ test("profile artifacts enforce the requires closure of the lock", () => {
   lock.profiles.broken = ["sodium"];
   assert.throws(() => artifactsForProfile(lock, "broken"), /fabric-api/);
   assert.throws(() => artifactsForProfile(lock, "nope"), /Unknown play profile/);
-  assert.throws(() => artifactsForProfile(lock, "metal", ["nope"]), /Unknown optional mod/);
   const real = validateLock(realLock());
-  const withOptional = artifactsForProfile(real, "metal", ["entityculling", "immediatelyfast"]);
-  assert.equal(withOptional.length, 7);
-  const ecOnly = { ...real, profiles: { broken: ["sodium"] } };
-  assert.throws(() => artifactsForProfile(ecOnly, "broken", ["entityculling"]), /fabric-api/);
+  assert.equal(artifactsForProfile(real, "metal-only").some(a => a.slug === "sodium"), false);
+  assert.equal(artifactsForProfile(real, "sodium").some(a => a.slug === "pure-metal"), false);
 });
 
 test("instance signature is stable for identical inputs and changes with any pin", () => {
