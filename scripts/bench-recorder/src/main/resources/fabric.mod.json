@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "benchrecorder",
+  "version": "1.0.0",
+  "name": "Bench Recorder",
+  "description": "Passive frame-time recorder for local benchmarks. Inert unless bench.* system properties are set.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["bench.BenchRecorder"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-rendering-v1": "*"
+  }
+}
