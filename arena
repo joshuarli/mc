@@ -308,6 +308,7 @@ usage() {
     cat <<'EOF'
 usage:
   ./arena bootstrap
+  ./arena java-path
   ./arena build [--package core|spec|bots|control|owned-files|runtime|runner|all]
   ./arena check <compatibility|build-script|lint>
   ./arena test --suite <core|spec|bots|owned-files|runtime|runner|protocol|integration|acceptance|java> --case <name>
@@ -549,6 +550,11 @@ command=${1-}
 }
 shift
 case "$command" in
+    java-path)
+        [ "$#" -eq 0 ] || fail "java-path accepts no arguments"
+        prepare_jdk
+        printf '%s\n' "$JAVA_HOME/bin/java"
+        ;;
     bootstrap) bootstrap "$@" ;;
     build) build_command "$@" ;;
     check) check_command "$@" ;;

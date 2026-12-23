@@ -1,0 +1,47 @@
+{
+  "minecraft": "26.4.1",
+  "fabricLoader": "0.20.1",
+  "mods": {
+    "fabric-api": {
+      "id": "tqkeSlzt",
+      "version": "0.169.5+26.4.1"
+    },
+    "sodium": {
+      "id": "Q5eO2uNw",
+      "version": "mc26.4-0.9.4-fabric"
+    },
+    "lithium": {
+      "id": "8yeb3Imo",
+      "version": "mc26.4-0.27.1-fabric"
+    },
+    "ferrite-core": {
+      "id": "d5ddUdiB",
+      "version": "9.0.0-fabric"
+    },
+    "pure-metal": {
+      "version": "1.3.2"
+    }
+  },
+  "profiles": {
+    "metal": [
+      "fabric-api",
+      "sodium",
+      "lithium",
+      "ferrite-core",
+      "pure-metal"
+    ],
+    "metal-only": [
+      "fabric-api",
+      "lithium",
+      "ferrite-core",
+      "pure-metal"
+    ],
+    "sodium": [
+      "fabric-api",
+      "sodium",
+      "lithium",
+      "ferrite-core"
+    ],
+    "vanilla": []
+  }
+}
